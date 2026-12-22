@@ -1,0 +1,20 @@
+# Render Blueprint. Region: singapore availability on free plan to confirm in console.
+services:
+  - type: web
+    name: harbor-backup
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: VLESS_UUID
+        sync: false
+      - key: FEED_TOKEN
+        sync: false
+      # Public mirror of the VPN Gate list (hourly). Official API is the
+      # alternative: https://www.vpngate.net/api/iphone/
+      - key: FEED_SOURCE
+        value: https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/data/vpngate.csv
+      - key: FIRST_REFRESH_DELAY
+        value: "60"
